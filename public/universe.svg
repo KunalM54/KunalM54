@@ -1,99 +1,194 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" fill="none">
   <defs>
-    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.9"/>
-      <stop offset="45%" stop-color="#6366F1" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+    <!-- Deep space circular vignette -->
+    <radialGradient id="spaceBg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0B1026" stop-opacity="0.98"/>
+      <stop offset="55%" stop-color="#070B19" stop-opacity="0.92"/>
+      <stop offset="82%" stop-color="#050814" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#050814" stop-opacity="0"/>
     </radialGradient>
 
-    <radialGradient id="planetCore" cx="35%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#E0E7FF"/>
-      <stop offset="40%" stop-color="#818CF8"/>
-      <stop offset="100%" stop-color="#312E81"/>
+    <!-- Nebula clouds -->
+    <radialGradient id="nebulaViolet" cx="38%" cy="38%" r="50%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#4F46E5" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0B1026" stop-opacity="0"/>
     </radialGradient>
 
-    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.8"/>
-      <stop offset="50%" stop-color="#A855F7" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#F472B6" stop-opacity="0.8"/>
+    <radialGradient id="nebulaCyan" cx="65%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.25"/>
+      <stop offset="60%" stop-color="#0284C7" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0B1026" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Realistic Sun corona & core -->
+    <radialGradient id="sunCorona" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="1"/>
+      <stop offset="28%" stop-color="#FDE047" stop-opacity="0.75"/>
+      <stop offset="55%" stop-color="#F97316" stop-opacity="0.32"/>
+      <stop offset="82%" stop-color="#EA580C" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#EA580C" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="sunSphere" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="25%" stop-color="#FEF08A"/>
+      <stop offset="65%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </radialGradient>
+
+    <!-- Earth-like planet with 3D terminator shading -->
+    <radialGradient id="earthGrad" cx="32%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#BAE6FD"/>
+      <stop offset="30%" stop-color="#38BDF8"/>
+      <stop offset="68%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </radialGradient>
+
+    <!-- Saturn-like banded gas giant -->
+    <radialGradient id="saturnGrad" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="35%" stop-color="#FBBF24"/>
+      <stop offset="72%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#451A03"/>
+    </radialGradient>
+
+    <linearGradient id="saturnRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#D97706" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FDE68A" stop-opacity="0.75"/>
     </linearGradient>
 
-    <radialGradient id="saturnGrad" cx="35%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#FDE68A"/>
-      <stop offset="60%" stop-color="#F59E0B"/>
-      <stop offset="100%" stop-color="#B45309"/>
+    <!-- Mars-like rocky planet -->
+    <radialGradient id="marsGrad" cx="32%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#FDBA74"/>
+      <stop offset="40%" stop-color="#EA580C"/>
+      <stop offset="80%" stop-color="#9A3412"/>
+      <stop offset="100%" stop-color="#27120B"/>
     </radialGradient>
 
-    <radialGradient id="cyanPlanet" cx="35%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#BAE6FD"/>
-      <stop offset="55%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#0369A1"/>
+    <!-- Ice Giant (Neptune) -->
+    <radialGradient id="neptuneGrad" cx="34%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#A5F3FC"/>
+      <stop offset="38%" stop-color="#06B6D4"/>
+      <stop offset="78%" stop-color="#1E40AF"/>
+      <stop offset="100%" stop-color="#090D24"/>
     </radialGradient>
+
+    <!-- Soft glow filter for stars & sun -->
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
 
-  <!-- Ambient cosmic glow -->
-  <circle cx="160" cy="160" r="110" fill="url(#coreGlow)">
-    <animate attributeName="r" values="105;118;105" dur="5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.75;1;0.75" dur="5s" repeatCount="indefinite"/>
-  </circle>
+  <!-- Deep space backdrop -->
+  <circle cx="200" cy="200" r="192" fill="url(#spaceBg)"/>
+  <circle cx="200" cy="200" r="175" fill="url(#nebulaViolet)"/>
+  <circle cx="200" cy="200" r="175" fill="url(#nebulaCyan)"/>
 
-  <!-- Twinkling stars -->
-  <g fill="#E2E8F0">
-    <circle cx="48" cy="70" r="1.8">
-      <animate attributeName="opacity" values="0.2;1;0.2" dur="2.8s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="268" cy="62" r="2">
-      <animate attributeName="opacity" values="1;0.2;1" dur="3.4s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="282" cy="215" r="1.6">
-      <animate attributeName="opacity" values="0.3;0.95;0.3" dur="2.5s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="42" cy="235" r="2.1">
-      <animate attributeName="opacity" values="0.9;0.25;0.9" dur="3.8s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="105" cy="36" r="1.5">
-      <animate attributeName="opacity" values="0.2;0.9;0.2" dur="3.1s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="224" cy="282" r="1.7">
-      <animate attributeName="opacity" values="0.85;0.2;0.85" dur="2.9s" repeatCount="indefinite"/>
-    </circle>
+  <!-- Background starfield (pinpoint + 4-point sparkle stars) -->
+  <g fill="#F8FAFC">
+    <circle cx="88" cy="96" r="1.1" opacity="0.65"><animate attributeName="opacity" values="0.25;0.9;0.25" dur="3.1s" repeatCount="indefinite"/></circle>
+    <circle cx="132" cy="64" r="1.4" opacity="0.8"><animate attributeName="opacity" values="0.85;0.2;0.85" dur="4.2s" repeatCount="indefinite"/></circle>
+    <circle cx="272" cy="76" r="1.2" opacity="0.7"><animate attributeName="opacity" values="0.3;0.95;0.3" dur="2.7s" repeatCount="indefinite"/></circle>
+    <circle cx="318" cy="128" r="1.5" opacity="0.75"><animate attributeName="opacity" values="0.9;0.25;0.9" dur="3.8s" repeatCount="indefinite"/></circle>
+    <circle cx="332" cy="244" r="1.1" opacity="0.6"><animate attributeName="opacity" values="0.2;0.85;0.2" dur="3.3s" repeatCount="indefinite"/></circle>
+    <circle cx="286" cy="316" r="1.4" opacity="0.8"><animate attributeName="opacity" values="0.85;0.3;0.85" dur="2.9s" repeatCount="indefinite"/></circle>
+    <circle cx="144" cy="336" r="1.2" opacity="0.7"><animate attributeName="opacity" values="0.3;0.95;0.3" dur="4.0s" repeatCount="indefinite"/></circle>
+    <circle cx="72" cy="276" r="1.5" opacity="0.75"><animate attributeName="opacity" values="0.9;0.2;0.9" dur="3.5s" repeatCount="indefinite"/></circle>
+    <circle cx="62" cy="168" r="1.0" opacity="0.6"><animate attributeName="opacity" values="0.25;0.85;0.25" dur="2.6s" repeatCount="indefinite"/></circle>
+    <circle cx="236" cy="48" r="1.0" opacity="0.6"><animate attributeName="opacity" values="0.75;0.2;0.75" dur="3.7s" repeatCount="indefinite"/></circle>
+    <circle cx="188" cy="350" r="1.1" opacity="0.65"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="3.2s" repeatCount="indefinite"/></circle>
+    <circle cx="348" cy="192" r="1.0" opacity="0.55"><animate attributeName="opacity" values="0.8;0.25;0.8" dur="4.4s" repeatCount="indefinite"/></circle>
+
+    <!-- 4-point sparkle stars -->
+    <path d="M104 134 L105.5 138.5 L110 140 L105.5 141.5 L104 146 L102.5 141.5 L98 140 L102.5 138.5 Z" opacity="0.85">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="3.6s" repeatCount="indefinite"/>
+    </path>
+    <path d="M294 164 L295.2 167.8 L299 169 L295.2 170.2 L294 174 L292.8 170.2 L289 169 L292.8 167.8 Z" opacity="0.8">
+      <animate attributeName="opacity" values="0.95;0.3;0.95" dur="4.1s" repeatCount="indefinite"/>
+    </path>
+    <path d="M126 292 L127.2 295.8 L131 297 L127.2 298.2 L126 302 L124.8 298.2 L121 297 L124.8 295.8 Z" opacity="0.75">
+      <animate attributeName="opacity" values="0.3;0.9;0.3" dur="3.3s" repeatCount="indefinite"/>
+    </path>
   </g>
 
-  <!-- Outer orbit ring -->
-  <circle cx="160" cy="160" r="118" stroke="url(#ringGrad)" stroke-width="1.2" stroke-dasharray="6 6" opacity="0.55">
-    <animateTransform attributeName="transform" type="rotate" from="0 160 160" to="360 160 160" dur="40s" repeatCount="indefinite"/>
+  <!-- Subtle orbital paths -->
+  <circle cx="200" cy="200" r="56" stroke="#94A3B8" stroke-width="0.7" stroke-opacity="0.22"/>
+  <circle cx="200" cy="200" r="90" stroke="#38BDF8" stroke-width="0.8" stroke-opacity="0.24"/>
+  <circle cx="200" cy="200" r="128" stroke="#FBBF24" stroke-width="0.8" stroke-opacity="0.22"/>
+  <circle cx="200" cy="200" r="160" stroke="#818CF8" stroke-width="0.7" stroke-opacity="0.2" stroke-dasharray="3 5"/>
+
+  <!-- Asteroid / stardust belt between Earth & Saturn -->
+  <g fill="#CBD5E1" opacity="0.45">
+    <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="90s" repeatCount="indefinite"/>
+    <circle cx="308" cy="200" r="0.9"/><circle cx="304" cy="224" r="0.7"/><circle cx="294" cy="248" r="1.0"/>
+    <circle cx="272" cy="278" r="0.8"/><circle cx="242" cy="298" r="0.7"/><circle cx="205" cy="308" r="0.9"/>
+    <circle cx="168" cy="304" r="0.8"/><circle cx="136" cy="288" r="1.0"/><circle cx="110" cy="260" r="0.7"/>
+    <circle cx="96" cy="222" r="0.9"/><circle cx="94" cy="184" r="0.8"/><circle cx="106" cy="146" r="0.7"/>
+    <circle cx="130" cy="118" r="1.0"/><circle cx="164" cy="98" r="0.8"/><circle cx="202" cy="92" r="0.7"/>
+    <circle cx="240" cy="100" r="0.9"/><circle cx="274" cy="120" r="0.8"/><circle cx="298" cy="154" r="0.7"/>
+  </g>
+
+  <!-- Central Sun / Star with pulsing corona -->
+  <circle cx="200" cy="200" r="46" fill="url(#sunCorona)">
+    <animate attributeName="r" values="43;49;43" dur="4.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.85;1;0.85" dur="4.5s" repeatCount="indefinite"/>
   </circle>
+  <circle cx="200" cy="200" r="19" fill="url(#sunSphere)" filter="url(#softGlow)"/>
 
-  <!-- Middle orbit ring -->
-  <circle cx="160" cy="160" r="84" stroke="#818CF8" stroke-width="1.2" opacity="0.45"/>
-
-  <!-- Inner tilted orbit -->
-  <ellipse cx="160" cy="160" rx="56" ry="22" transform="rotate(-24 160 160)" stroke="#38BDF8" stroke-width="1.2" opacity="0.55"/>
-
-  <!-- Central planet -->
-  <circle cx="160" cy="160" r="26" fill="url(#planetCore)"/>
-  <ellipse cx="160" cy="160" rx="44" ry="11" transform="rotate(-20 160 160)" stroke="url(#ringGrad)" stroke-width="2.5" opacity="0.85"/>
-
-  <!-- Orbiting Saturn-like planet (outer orbit) -->
+  <!-- Planet 1: Mars (inner orbit) -->
   <g>
-    <animateTransform attributeName="transform" type="rotate" from="0 160 160" to="360 160 160" dur="14s" repeatCount="indefinite"/>
-    <g transform="translate(278, 160)">
-      <circle cx="0" cy="0" r="10" fill="url(#saturnGrad)"/>
-      <ellipse cx="0" cy="0" rx="18" ry="5" transform="rotate(-25)" stroke="#FDE68A" stroke-width="1.8" opacity="0.85"/>
+    <animateTransform attributeName="transform" type="rotate" from="40 200 200" to="400 200 200" dur="10s" repeatCount="indefinite"/>
+    <g transform="translate(256, 200)">
+      <circle cx="0" cy="0" r="6" fill="url(#marsGrad)"/>
+      <circle cx="-1.5" cy="-1.5" r="1.2" fill="#7C2D12" opacity="0.45"/>
     </g>
   </g>
 
-  <!-- Orbiting Cyan planet (middle orbit, reverse) -->
+  <!-- Planet 2: Earth + Moon (middle orbit) -->
   <g>
-    <animateTransform attributeName="transform" type="rotate" from="360 160 160" to="0 160 160" dur="9s" repeatCount="indefinite"/>
-    <g transform="translate(76, 160)">
-      <circle cx="0" cy="0" r="7.5" fill="url(#cyanPlanet)"/>
+    <animateTransform attributeName="transform" type="rotate" from="165 200 200" to="525 200 200" dur="16s" repeatCount="indefinite"/>
+    <g transform="translate(290, 200)">
+      <!-- Subtle atmospheric halo -->
+      <circle cx="0" cy="0" r="11.5" fill="#38BDF8" opacity="0.18"/>
+      <circle cx="0" cy="0" r="9.5" fill="url(#earthGrad)"/>
+      <!-- Subtle continent/cloud wisps -->
+      <path d="M-4 -3 Q0 -5 3 -1 Q1 2 -3 1 Z" fill="#86EFAC" opacity="0.45"/>
+      <path d="M-2 3 Q3 4 5 1" stroke="#F8FAFC" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
+      <!-- Orbiting Moon -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="4.5s" repeatCount="indefinite"/>
+        <circle cx="16" cy="0" r="2.2" fill="#E2E8F0"/>
+      </g>
     </g>
   </g>
 
-  <!-- Orbiting Moon (outer orbit offset) -->
+  <!-- Planet 3: Saturn with front/back layered rings (outer-mid orbit) -->
   <g>
-    <animateTransform attributeName="transform" type="rotate" from="140 160 160" to="500 160 160" dur="18s" repeatCount="indefinite"/>
-    <circle cx="160" cy="42" r="4.5" fill="#F472B6"/>
+    <animateTransform attributeName="transform" type="rotate" from="290 200 200" to="650 200 200" dur="25s" repeatCount="indefinite"/>
+    <g transform="translate(328, 200)">
+      <!-- Back half of rings -->
+      <path d="M -23 0 A 23 7 0 0 1 23 0" transform="rotate(-22)" stroke="url(#saturnRingGrad)" stroke-width="3.2" fill="none" opacity="0.7"/>
+      <!-- Planet body -->
+      <circle cx="0" cy="0" r="12" fill="url(#saturnGrad)"/>
+      <!-- Atmospheric band -->
+      <path d="M -11 -2 Q 0 1 11 -2" stroke="#92400E" stroke-width="1.5" opacity="0.35"/>
+      <!-- Front half of rings -->
+      <path d="M -23 0 A 23 7 0 0 0 23 0" transform="rotate(-22)" stroke="url(#saturnRingGrad)" stroke-width="3.4" fill="none" opacity="0.95"/>
+    </g>
+  </g>
+
+  <!-- Planet 4: Neptune / Ice Giant (outermost orbit, reverse slow) -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="360 200 200" to="0 200 200" dur="36s" repeatCount="indefinite"/>
+    <g transform="translate(360, 200)">
+      <circle cx="0" cy="0" r="9.5" fill="#06B6D4" opacity="0.16"/>
+      <circle cx="0" cy="0" r="8" fill="url(#neptuneGrad)"/>
+    </g>
   </g>
 </svg>

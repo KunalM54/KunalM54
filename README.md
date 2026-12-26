@@ -19,8 +19,4 @@ Focused on **Java, Spring Boot, Node.js**, and **system design** — always lear
   <img src="https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email" />
 </a>
 
-<br/><br/>
-
-Check out my repos ⬇️
-
 </div>
