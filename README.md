@@ -1,41 +1,52 @@
-# Kunal Mendapara
+<div align="center">
 
-### Backend Developer | Java | Spring Boot | Node.js
+# Hi, I'm Kunal Mendapara 👋
 
-Backend developer focused on building secure, scalable REST APIs and structured database systems. Dedicated to writing clean, maintainable code, optimizing performance, and implementing robust server-side logic.
+### Backend Developer · Java · Spring Boot · Node.js
 
-[LinkedIn](https://linkedin.com/in/kunal-mendapara) | [Email](mailto:kunalmendapara@gmail.com) | [LeetCode](https://leetcode.com/u/Kunal_Mendapara/)
+Building secure, scalable REST APIs, resilient server-side architectures, and high-performance database systems.
 
----
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/kunal-mendapara)
+[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:kunalmendapara@gmail.com)
+[![LeetCode](https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](https://leetcode.com/u/Kunal_Mendapara/)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/KunalM54)
 
-### Technical Skills
-
-**Languages and Core** Java, JavaScript, Data Structures & Algorithms
-
-**Backend Development** Spring Boot, Node.js, Express.js, REST API Design, JWT Authentication, RBAC
-
-**Database Management** MongoDB, MySQL, Caching Concepts
-
-**Tools and Workflow** Git, GitHub, Postman, Docker
+</div>
 
 ---
 
-### Current Focus
+### About Me
 
-* **Architecture:** Deepening knowledge of Advanced Node.js Architecture and scalable system design patterns.
-* **Real-Time & Caching:** Implementing Redis for caching and WebSockets for real-time systems.
-* **Integrations:** Mastering secure Payment Gateway Integrations.
-* **DevOps & Cloud:** Exploring Containerization (Docker), Kubernetes, and setting up automated CI/CD Pipelines.
+I am a backend-focused software engineer dedicated to writing clean, maintainable code and designing reliable server-side systems. My work centers on API design, authentication and access control, structured data modeling, and optimizing application performance from the database layer up.
 
 ---
 
-### Tech Stack Summary
+### Core Engineering Areas
 
-| Layer | Technologies |
+- **API & Backend Architecture** — Designing modular, scalable RESTful services with Spring Boot and Node.js / Express.js.
+- **Security & Access Control** — Implementing stateless authentication (JWT), role-based access control (RBAC), and secure data handling.
+- **Data & Performance** — Modeling relational (MySQL) and document (MongoDB) schemas, applying caching strategies, and tuning queries.
+- **Real-Time & Integrations** — Building event-driven features with WebSockets and integrating third-party services such as payment gateways.
+- **DevOps & Delivery** — Containerizing services with Docker and maintaining clean Git workflows and API testing with Postman.
+
+---
+
+### Tech Stack
+
+| Category | Technologies |
 | :--- | :--- |
-| **Language** | Java, JavaScript |
-| **Frameworks** | Spring Boot, Express.js |
-| **Runtime** | Node.js |
-| **Database** | MongoDB, MySQL |
-| **API & Security** | REST, JWT, RBAC |
-| **DevOps & Tools** | Git, GitHub, Postman, Docker |
+| **Languages** | Java, JavaScript |
+| **Frameworks & Runtime** | Spring Boot, Node.js, Express.js |
+| **Databases & Caching** | MySQL, MongoDB, Redis |
+| **Security & Protocols** | REST APIs, JWT, RBAC, WebSockets |
+| **Tools & Infrastructure** | Git, GitHub, Docker, Postman |
+
+---
+
+### Connect
+
+Feel free to reach out for backend engineering opportunities, technical discussions, or collaboration:
+
+- **Email:** [kunalmendapara@gmail.com](mailto:kunalmendapara@gmail.com)
+- **LinkedIn:** [linkedin.com/in/kunal-mendapara](https://linkedin.com/in/kunal-mendapara)
+- **LeetCode:** [leetcode.com/u/Kunal_Mendapara](https://leetcode.com/u/Kunal_Mendapara/)
