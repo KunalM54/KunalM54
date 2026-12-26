@@ -1,24 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" fill="none">
   <defs>
-    <!-- Deep space circular vignette -->
-    <radialGradient id="spaceBg" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#0B1026" stop-opacity="0.98"/>
-      <stop offset="55%" stop-color="#070B19" stop-opacity="0.92"/>
-      <stop offset="82%" stop-color="#050814" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#050814" stop-opacity="0"/>
+    <!-- Seamless nebula clouds (fade to 0 opacity with no circular edge) -->
+    <radialGradient id="nebulaViolet" cx="42%" cy="42%" r="42%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#4F46E5" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
     </radialGradient>
 
-    <!-- Nebula clouds -->
-    <radialGradient id="nebulaViolet" cx="38%" cy="38%" r="50%">
-      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.32"/>
-      <stop offset="55%" stop-color="#4F46E5" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#0B1026" stop-opacity="0"/>
-    </radialGradient>
-
-    <radialGradient id="nebulaCyan" cx="65%" cy="62%" r="48%">
-      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.25"/>
-      <stop offset="60%" stop-color="#0284C7" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#0B1026" stop-opacity="0"/>
+    <radialGradient id="nebulaCyan" cx="60%" cy="58%" r="40%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.18"/>
+      <stop offset="55%" stop-color="#0284C7" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
     </radialGradient>
 
     <!-- Realistic Sun corona & core -->
@@ -85,10 +77,9 @@
     </filter>
   </defs>
 
-  <!-- Deep space backdrop -->
-  <circle cx="200" cy="200" r="192" fill="url(#spaceBg)"/>
-  <circle cx="200" cy="200" r="175" fill="url(#nebulaViolet)"/>
-  <circle cx="200" cy="200" r="175" fill="url(#nebulaCyan)"/>
+  <!-- Seamless nebula glow (transparent background matches GitHub) -->
+  <rect width="400" height="400" fill="url(#nebulaViolet)"/>
+  <rect width="400" height="400" fill="url(#nebulaCyan)"/>
 
   <!-- Background starfield (pinpoint + 4-point sparkle stars) -->
   <g fill="#F8FAFC">
@@ -135,11 +126,11 @@
   </g>
 
   <!-- Central Sun / Star with pulsing corona -->
-  <circle cx="200" cy="200" r="46" fill="url(#sunCorona)">
-    <animate attributeName="r" values="43;49;43" dur="4.5s" repeatCount="indefinite"/>
+  <circle cx="200" cy="200" r="54" fill="url(#sunCorona)">
+    <animate attributeName="r" values="50;57;50" dur="4.5s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0.85;1;0.85" dur="4.5s" repeatCount="indefinite"/>
   </circle>
-  <circle cx="200" cy="200" r="19" fill="url(#sunSphere)" filter="url(#softGlow)"/>
+  <circle cx="200" cy="200" r="25" fill="url(#sunSphere)" filter="url(#softGlow)"/>
 
   <!-- Planet 1: Mars (inner orbit) -->
   <g>
